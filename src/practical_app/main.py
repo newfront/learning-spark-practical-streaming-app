@@ -37,6 +37,10 @@ def main() -> None:
     args = parser.parse_args()
     local = not args.use_existing
 
+    # TODO: The session can be modified using a different entrypoint for the app. This showcases 
+    # the standard way of injecting the session when you don't want to be bothered with 
+    # a lot of customization (either you are using a static session or you are inheriting it from 
+    # the environment - like with Databricks notebooks.
     session = get_session(local=local)
     try:
         run(session, await_termination=True)

@@ -1,11 +1,13 @@
 [project]
 name = "practical-app"
-version = "0.1.0"
+version = "0.2.0"
 description = "A teaching app for simplified Apache Spark Structured Streaming using pyspark-streaming-base and session-based dependency injection."
 readme = "README.md"
-requires-python = ">=3.13"
+requires-python = ">=3.12.3"
 dependencies = [
-    "pyspark-streaming-base>=0.1.2",
+    "pyspark-streaming-base==0.2.0",
+    "pyspark==4.1.1",
+    "delta-spark==4.1.0",
     "python-dotenv>=1.2.1",
 ]
 
@@ -31,3 +33,6 @@ dev = [
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
+log_cli = true
+log_cli_level = "INFO"
+log_cli_format = "%(levelname)s %(name)s: %(message)s"

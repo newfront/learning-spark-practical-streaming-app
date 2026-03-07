@@ -30,3 +30,9 @@ def drop_columns(*column_names: str) -> Callable[[DataFrame], DataFrame]:
         return df.drop(*column_names)
 
     return _transform
+
+def join_with_users(users_df: DataFrame, orders_df: DataFrame) -> DataFrame:
+    """
+    Join the orders DataFrame with the users DataFrame on the user_id column.
+    """
+    return orders_df.join(users_df, "user_id", "left")

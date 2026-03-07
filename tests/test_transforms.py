@@ -1,8 +1,13 @@
 """Tests for injectable transforms used with job.run(transform=...)."""
 
+import logging
+from pathlib import Path
+
 from pyspark.sql import SparkSession
 
 from practical_app.transforms import drop_columns, identity
+
+logger = logging.getLogger(__name__)
 
 
 def test_identity_returns_same_dataframe(spark_session: SparkSession) -> None:
@@ -39,3 +44,19 @@ def test_transform_injectable_into_run_signature(spark_session: SparkSession) ->
     assert callable(transform)
     df = spark_session.createDataFrame([(1,)], ["x"])
     assert transform(df).columns == ["x"]
+
+
+def test_identity_on_orders_delta_table(spark_session: SparkSession) -> None:
+    """Read orders Delta table from tests/resources/delta/orders and transform via identity."""
+    orders_path = Path(__file__).resolve().parent / "resources" / "delta" / "orders"
+    df = spark_session.read.format("delta").load(str(orders_path))
+
+    count = df.count()
+    logger.info("orders_path=%s count=%d schema=%s", orders_path, count, df.schema.simpleString())
+    assert count > 5000  # sanity check
+
+    result = identity(df)
+    logger.info("identity(result is df)=%s result.count()=%d", result is df, result.count())
+    assert result is df
+    assert result.count() == df.count()
+    assert result.schema == df.schema
