@@ -52,6 +52,9 @@ def run(
     query = (
         delta_sink.fromDF(df)
         .queryName(sink_options["queryName"])
+        # TODO: he trigger can be set using config to make it easier
+        # to debug. availableNow is good for triage, backfilling, and workloads that don't mind intermittent latency
+        # while processingTime is good for workloads that need to be running 24/7
         .trigger(availableNow=True)
         .outputMode(sink_options["outputMode"])
         .start()

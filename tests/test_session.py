@@ -1,6 +1,5 @@
 """Tests for the session factory (dependency injection)."""
 
-import pytest
 from pyspark.sql import SparkSession
 
 from practical_app.session import get_session
